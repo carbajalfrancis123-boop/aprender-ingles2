@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Academy - Aprende Gratis</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            background: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .level-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .practice-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 3rem;
+            text-align: center;
+            border: 2px dashed var(--accent);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 1rem;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+        }
+
+        #daily-challenge {
+            font-size: 1.5rem;
+            margin: 1.5rem 0;
+            min-height: 60px;
+            font-style: italic;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            background: var(--dark);
+            color: white;
+        }
+
+        .badge {
+            background: var(--accent);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            vertical-align: middle;
+        }
+
+        /* Estilos para ejercicios */
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1><i class="fas fa-graduation-cap"></i> English Academy</h1>
+    <p>Tu camino desde Zero hasta Hero</p>
+</header>
+
+<nav>
+    <a href="#levels">Niveles</a>
+    <a href="#practice">Práctica Diaria</a>
+    <a href="#resources">Recursos</a>
+</nav>
+
+<div class="container">
+    
+    <section id="levels">
+        <h2 style="text-align: center;">Elige tu nivel</h2>
+        <div class="level-grid">
+            <!-- Básico -->
+            <div class="card">
+                <h3>Básico <span class="badge">A1-A2</span></h3>
+                <p>Ideal para principiantes. Aprende saludos, números y gramática esencial.</p>
+                <ul>
+                    <li>Present Simple</li>
+                    <li>Verb To Be</li>
+                    <li>Vocabulary: Family & Food</li>
+                </ul>
+                <button class="btn" onclick="alert('Cargando lecciones básicas...')">Empezar</button>
+            </div>
+
+            <!-- Intermedio -->
+            <div class="card">
+                <h3>Intermedio <span class="badge">B1-B2</span></h3>
+                <p>Mejora tu fluidez y entiende conversaciones más complejas.</p>
+                <ul>
+                    <li>Present Perfect</li>
+                    <li>Passive Voice</li>
+                    <li>Phrasal Verbs</li>
+                </ul>
+                <button class="btn" onclick="alert('Cargando lecciones intermedias...')">Continuar</button>
+            </div>
+
+            <!-- Avanzado -->
+            <div class="card">
+                <h3>Avanzado <span class="badge">C1-C2</span></h3>
+                <p>Perfecciona tu acento y domina modismos y lenguaje técnico.</p>
+                <ul>
+                    <li>Inversion</li>
+                    <li>Mixed Conditionals</li>
+                    <li>Academic Writing</li>
+                </ul>
+                <button class="btn" onclick="alert('Cargando lecciones avanzadas...')">Dominar</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="practice" class="practice-section">
+        <h2><i class="fas fa-fire" style="color: var(--accent);"></i> Reto del Día</h2>
+        <p>Practica tu pronunciación y traducción con esta frase:</p>
+        <div id="daily-challenge">Haz clic en el botón para obtener tu reto...</div>
+        <button class="btn" onclick="generateChallenge()">Nuevo Reto</button>
+        <p style="margin-top: 10px; font-size: 0.9rem; color: #666;">Consejo: Repite la frase en voz alta 5 veces.</p>
+    </section>
+
+</div>
+
+<footer class="footer">
+    <p>&copy; 2023 English Academy - Aprende inglés cada día.</p>
+    <div style="margin-top: 10px;">
+        <i class="fab fa-facebook fa-lg"></i>
+        <i class="fab fa-instagram fa-lg" style="margin: 0 15px;"></i>
+        <i class="fab fa-youtube fa-lg"></i>
+    </div>
+</footer>
+
+<script>
+    const challenges = [
+        { eng: "The early bird catches the worm.", esp: "A quien madruga, Dios le ayuda." },
+        { eng: "Actions speak louder than words.", esp: "Las acciones valen más que las palabras." },
+        { eng: "I am looking forward to hearing from you.", esp: "Espero tener noticias suyas pronto." },
+        { eng: "Could you please tell me how to get to the station?", esp: "¿Podría decirme cómo llegar a la estación?" },
+        { eng: "Believe in yourself and anything is possible.", esp: "Cree en ti mismo y todo será posible." },
+        { eng: "Break a leg!", esp: "¡Buena suerte! (Literalmente: rómpe una pierna)" },
+        { eng: "Consistency is the key to success.", esp: "La constancia es la clave del éxito." }
+    ];
+
+    function generateChallenge() {
+        const randomIndex = Math.floor(Math.random() * challenges.length);
+        const item = challenges[randomIndex];
+        const display = document.getElementById('daily-challenge');
+        
+        display.innerHTML = `
+            <strong style="color: var(--primary);">${item.eng}</strong><br>
+            <span style="font-size: 1.1rem; color: #666;">(${item.esp})</span>
+        `;
+        
+        // Animación simple
+        display.style.opacity = 0;
+        let opacity = 0;
+        const interval = setInterval(() => {
+            if (opacity >= 1) clearInterval(interval);
+            display.style.opacity = opacity;
+            opacity += 0.1;
+        }, 30);
+    }
+
+    // Cargar uno al inicio
+    window.onload = generateChallenge;
+</script>
+
+</body>
+</html>
